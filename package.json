@@ -1,0 +1,30 @@
+{
+  "name": "scoundrelcad",
+  "version": "0.11.1",
+  "description": "Open source parametric CAD, as a desktop app and in your browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "node test/e2e.mjs && node test/e2e-tools.mjs && node test/e2e-new.mjs && node test/e2e-home.mjs && node test/e2e-view.mjs && node test/e2e-share.mjs && node test/e2e-more.mjs && node test/e2e-keys.mjs && node test/e2e-tabs.mjs && node test/e2e-step.mjs && node test/e2e-pull.mjs && node test/e2e-edge.mjs && node test/e2e-units.mjs",
+    "build:single": "vite build --mode single && node scripts/single.mjs"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-semi-condensed": "^6.0.1",
+    "preact": "^11.3.0",
+    "replicad-opencascadejs": "^1.2.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

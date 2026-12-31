@@ -1,0 +1,9 @@
+node_modules
+dist
+*.log
+test/shots
+Scoundrel.html
+dist-single
+desktop/app
+desktop/out
+desktop/out-win

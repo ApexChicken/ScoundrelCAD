@@ -1,0 +1,49 @@
+Scoundrel is free software under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty. Its source code is offered in the same place as its downloads. Parts you design with it are yours, including to sell.
+
+Scoundrel is built with the work of others, listed here. The full text of each licence follows, or is in the file named.
+
+
+In every version
+
+Open CASCADE Technology 8.0.1, the geometry engine
+  Copyright (c) Open CASCADE SAS. GNU LGPL 2.1 only, with the Open CASCADE exception 1.0.
+  Used through replicad-opencascadejs 1.2.1 by Steve Genoud, also LGPL 2.1, as a separate WebAssembly file or block. You may replace it with your own build.
+  Files: opencascade-LGPL-2.1.txt, opencascade-exception.txt
+  Source: https://github.com/Open-Cascade-SAS/OCCT (tag V8_0_1)
+  Build scripts: https://github.com/sgenoud/replicad (packages/replicad-opencascadejs) and https://github.com/taucad/opencascade.js (v3.1.0)
+
+Runtime code compiled into the geometry engine
+  Emscripten 6.0.5, MIT or NCSA: emscripten-MIT.txt
+  LLVM libc++, libc++abi and compiler-rt, Apache 2.0 with LLVM exception: llvm-Apache-2.0-with-exception.txt
+  musl, MIT: musl-MIT.txt
+  mimalloc, Copyright (c) Microsoft Corporation and Daan Leijen, MIT: mimalloc-MIT.txt
+  Source: https://github.com/emscripten-core/emscripten (tag 6.0.5)
+
+three.js, 3D drawing
+  MIT: three-MIT.txt
+  Source: https://github.com/mrdoob/three.js
+
+Preact, the interface
+  MIT: preact-MIT.txt
+  Source: https://github.com/preactjs/preact
+
+Barlow and Barlow Semi Condensed, the typeface
+  SIL Open Font License 1.1: barlow-OFL.txt
+  Source: https://github.com/jpt/barlow (packaged by Fontsource, @fontsource/barlow and @fontsource/barlow-semi-condensed)
+
+
+In the desktop app only
+
+Electron, which includes Chromium, Node.js and FFmpeg
+  MIT for Electron: electron-MIT.txt
+  Everything inside Chromium: LICENSES.chromium.html, installed with the app
+  Source: https://github.com/electron/electron
+
+
+In the Linux AppImage only
+
+Small system libraries, unmodified, as packed by electron-builder. You may replace them.
+  libnotify and GConf, GNU LGPL 2 or later: opencascade-LGPL-2.1.txt has the text of version 2.1
+  libappindicator, GNU LGPL 2.1 or 3, and libindicator, GNU GPL 3: LICENSE.txt has the text of the GPL
+  libXss and libXtst, MIT and X11 style licences
+  Source: https://launchpad.net/ubuntu and https://gitlab.freedesktop.org/xorg/lib

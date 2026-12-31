@@ -1,0 +1,16 @@
+/** The tabs along the bottom of a project. */
+import { useRef, useState } from 'preact/hooks';
+import { openId, tabsOf } from '../core/tabs';
+import type { App } from './app';
+import { Icon } from './bits';
+
+export function TabBar({ app }: { app: App }) {
+  const [ren, setRen] = useState<string | null>(null), [over, setOver] = useState<number | null>(null), drag = useRef<string | null>(null), tabs = tabsOf(app.doc), open = openId(app.doc), box = useRef<HTMLDivElement>(null);
+  const add = (e: MouseEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); app.menu = { x: r.left, y: r.top - 82, items: [{ label: 'New part tab', act: () => app.newTab('part') }, { label: 'New assembly', act: () => app.newTab('assembly') }] }; app.bump(); };
+  const menu = (id: string) => (e: MouseEvent) => { e.preventDefault(); if (app.viewing) return; app.menu = { x: e.clientX, y: e.clientY, items: [{ label: 'Rename', act: () => setRen(id) }, { label: 'Duplicate', act: () => app.copyTab(id) }, { label: '', sep: true }, { label: 'Delete tab', off: tabs.length < 2, act: () => app.dropTab(id) }] }; app.bump(); };
+  const keys = (i: number) => (e: KeyboardEvent) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (e.key === 'F2' && !app.viewing) { setRen(tabs[i].id); return; } if (!d) return; e.preventDefault(); e.stopPropagation(); (box.current!.querySelectorAll('[role=tab]')[(i + d + tabs.length) % tabs.length] as HTMLElement).focus(); };
+  const drop = (i: number) => ({ onDragOver: (e: DragEvent) => { if (!drag.current) return; e.preventDefault(); setOver(i); }, onDrop: (e: DragEvent) => { if (!drag.current) return; e.preventDefault(); setOver(null); app.moveTab(drag.current, i); drag.current = null; } });
+  return <div class="tabbar">{!app.viewing && <button type="button" class="tbtn sq" aria-label="Add a tab" title="Add a tab" onClick={add}><Icon n="plus" s={18} /></button>}
+    <div class="tabs" role="tablist" aria-label="Project tabs" ref={box} {...drop(tabs.length)}>{tabs.map((t, i) => ren === t.id ? <input class="ren" aria-label="Tab name" defaultValue={t.name} ref={e => { if (e && document.activeElement !== e) { e.focus(); e.select(); } }} onBlur={e => { const v = (e.target as HTMLInputElement).value.trim(); setRen(null); if (v && v !== t.name) app.renameTab(t.id, v); }} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') (e.target as HTMLInputElement).value = t.name; if (e.key === 'Enter' || e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
+      : <button key={t.id} type="button" role="tab" aria-selected={t.id === open} tabIndex={t.id === open ? 0 : -1} class={`tab ${t.id === open ? 'on' : ''} ${over === i ? 'over' : ''}`} title={app.viewing ? undefined : 'Double-click to rename'} draggable={!app.viewing} onDragStart={e => { drag.current = t.id; e.dataTransfer!.setData('text', t.name); }} onDragEnd={() => { drag.current = null; setOver(null); }} {...drop(i)} onClick={() => app.goTab(t.id)} onDblClick={() => { if (!app.viewing) setRen(t.id); }} onContextMenu={menu(t.id)} onKeyDown={keys(i)}><Icon n={t.type === 'assembly' ? 'assembly' : 'part'} s={16} /><span>{t.name}</span></button>)}</div></div>;
+}

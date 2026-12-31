@@ -1,0 +1,7 @@
+{
+  "name": "Scoundrel",
+  "slug": "scoundrelcad",
+  "id": "app.scoundrelcad",
+  "ext": "scoundrel",
+  "oldExts": ["tenon"]
+}

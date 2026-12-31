@@ -1,0 +1,21 @@
+{
+  "name": "scoundrelcad-desktop",
+  "version": "0.11.1",
+  "description": "Parametric CAD",
+  "homepage": "https://github.com/ApexChicken/ScoundrelCAD",
+  "author": "The Scoundrel authors",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "desktopName": "scoundrelcad.desktop",
+  "scripts": {
+    "prepare-app": "node prepare.mjs",
+    "start": "node prepare.mjs && electron .",
+    "pack": "node prepare.mjs && electron-builder --config builder.config.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}
