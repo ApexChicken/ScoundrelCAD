@@ -63,7 +63,7 @@ You need [Node.js](https://nodejs.org) 22 or later.
 
 ```sh
 git clone https://github.com/ApexChicken/ScoundrelCAD.git
-cd YOUR-REPO
+cd ScoundrelCAD
 npm install
 npm run dev
 ```
